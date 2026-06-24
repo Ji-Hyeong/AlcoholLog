@@ -6,7 +6,7 @@ import jakarta.persistence.MappedSuperclass
 import org.springframework.data.annotation.CreatedDate
 import org.springframework.data.annotation.LastModifiedDate
 import org.springframework.data.jpa.domain.support.AuditingEntityListener
-import java.time.OffsetDateTime
+import java.time.Instant
 
 /**
  * 모든 영속 엔티티가 공통으로 사용하는 생성/수정 시각을 관리한다.
@@ -19,11 +19,11 @@ abstract class BaseTimeEntity {
 
 	@CreatedDate
 	@Column(nullable = false, updatable = false)
-	var createdAt: OffsetDateTime? = null
+	var createdAt: Instant? = null
 		protected set
 
 	@LastModifiedDate
 	@Column(nullable = false)
-	var updatedAt: OffsetDateTime? = null
+	var updatedAt: Instant? = null
 		protected set
 }

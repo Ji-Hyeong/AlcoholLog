@@ -20,6 +20,14 @@ Kotlin, Spring Boot, PostgreSQL 기반 백엔드 작업을 관리합니다.
 
 ## 실행
 
+PostgreSQL을 먼저 실행합니다.
+
+```bash
+docker compose up -d
+```
+
+애플리케이션을 실행합니다.
+
 ```bash
 ./gradlew bootRun
 ```
@@ -34,6 +42,18 @@ DB_PASSWORD=eumjurok
 
 Swagger UI는 애플리케이션 실행 후 `http://localhost:8080/swagger-ui.html`에서 확인합니다.
 
+로그인 구현 전까지 친구와 술자리 API는 `X-User-Id` 헤더로 사용자 소유권을 구분합니다. Swagger에서 먼저 `POST /api/users`로 사용자를 생성한 뒤 반환된 `id`를 사용합니다.
+
+## 구현 API
+
+- `POST /api/users`
+- `GET /api/users/{userId}`
+- `POST /api/friends`
+- `GET /api/friends`
+- `POST /api/drinking-sessions`
+- `GET /api/drinking-sessions`
+- `GET /api/drinking-sessions/{sessionId}`
+
 ## 검증
 
 ```bash
@@ -44,6 +64,6 @@ Swagger UI는 애플리케이션 실행 후 `http://localhost:8080/swagger-ui.ht
 
 ## 다음 작업
 
-- 로컬 PostgreSQL 실행 구성을 추가합니다.
-- 친구 생성 API와 술자리 기록 생성 API를 Swagger에 노출합니다.
-- 이미지 업로드는 실제 저장소를 붙이기 전까지 URL 메타데이터 저장 방식으로 먼저 구현합니다.
+- Expo React Native 프로젝트를 생성합니다.
+- 친구 추가와 술자리 기록 생성 화면을 현재 API에 연결합니다.
+- 실제 로그인 구현 시 `X-User-Id` 임시 헤더를 인증 사용자 정보로 교체합니다.

@@ -8,3 +8,8 @@
 - 2026-05-26: 기존 `docs` 중심 문서 구조를 `po`, `designer`, `backend`, `frontend` 루트 디렉토리 구조로 재정리하고 각 영역의 다음 작업을 README에 기록했다.
 - 2026-05-26: `backend`에 Kotlin Spring Boot 프로젝트를 생성하고, JPA 엔티티, Flyway 초기 스키마, Swagger UI 설정, ERD 문서를 추가했다.
 - 2026-05-26: GitHub `Ji-Hyeong/AlcoholLog` 업로드를 위해 모노레포 디렉토리를 PO, 디자이너, 백엔드, 프론트엔드 역할 기준으로 정리했다.
+- 2026-06-24: 로컬 PostgreSQL Compose 구성과 사용자, 친구, 술자리 기록 핵심 API를 추가하고 Swagger 및 HTTP 통합 테스트로 검증했다.
+
+## 환경 메모
+
+- 로컬 Docker Compose v2.15.1은 명령 결과를 출력한 뒤 CLI 내부 panic이 발생한다. 컨테이너 기반 검증 전 Docker Desktop 또는 Compose 업데이트가 필요하다.

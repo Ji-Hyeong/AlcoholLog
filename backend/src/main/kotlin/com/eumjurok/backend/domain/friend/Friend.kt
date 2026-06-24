@@ -14,7 +14,7 @@ import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
 import jakarta.persistence.UniqueConstraint
-import java.time.OffsetDateTime
+import java.time.Instant
 
 /**
  * 사용자가 술자리 기록에 반복해서 포함시키는 사람이다.
@@ -47,7 +47,7 @@ class Friend(
 		protected set
 
 	@Column
-	var lastIncludedAt: OffsetDateTime? = null
+	var lastIncludedAt: Instant? = null
 		protected set
 
 	@Column(nullable = false)
@@ -57,7 +57,7 @@ class Friend(
 	/**
 	 * 기록에 포함될 때마다 빠른 선택 목록 산정에 필요한 최근성/빈도 값을 갱신한다.
 	 */
-	fun markIncluded(includedAt: OffsetDateTime) {
+	fun markIncluded(includedAt: Instant) {
 		lastIncludedAt = includedAt
 		includedCount += 1
 	}

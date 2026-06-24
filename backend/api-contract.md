@@ -1,8 +1,66 @@
-# API Contract Draft
+# API Contract
+
+Swagger UI는 애플리케이션 실행 후 `http://localhost:8080/swagger-ui.html`에서 확인합니다.
+
+로그인 구현 전까지 친구와 술자리 API는 `X-User-Id` 헤더로 사용자 소유권을 구분합니다.
+
+## Endpoints
+
+### Users
+
+- `POST /api/users`
+- `GET /api/users/{userId}`
+
+### Friends
+
+- `POST /api/friends`
+- `GET /api/friends`
+
+### Drinking Sessions
+
+- `POST /api/drinking-sessions`
+- `GET /api/drinking-sessions`
+- `GET /api/drinking-sessions/{sessionId}`
+
+## Create User
+
+`POST /api/users`
+
+```json
+{
+  "email": "ji@example.com",
+  "nickname": "지형"
+}
+```
+
+## Create Friend
+
+`POST /api/friends`
+
+Header:
+
+```text
+X-User-Id: 1
+```
+
+기록 작성 중 친구가 없다면 이 API를 먼저 호출하고, 반환된 `id`를 `friendIds`에 포함합니다.
+
+```json
+{
+  "name": "상준",
+  "relationship": "FRIEND"
+}
+```
 
 ## Create Drinking Session
 
 `POST /api/drinking-sessions`
+
+Header:
+
+```text
+X-User-Id: 1
+```
 
 ```json
 {
@@ -16,20 +74,8 @@
   "hashtags": ["생일", "오랜만", "합정"],
   "moodTags": ["편한", "시끄러운", "오랜만"],
   "memo": "작년에 했던 여행 이야기를 또 꺼냈다.",
-  "nextConversation": "다음에는 제주도 여행 날짜를 다시 정하기로 했다."
-}
-```
-
-## Create Friend During Session Draft
-
-기록 작성 중 새 친구를 바로 추가해야 하므로, 프론트엔드는 먼저 친구 생성 API를 호출한 뒤 반환된 `friendId`를 현재 작성 중인 기록에 포함합니다.
-
-`POST /api/friends`
-
-```json
-{
-  "name": "상준",
-  "relationship": "FRIEND"
+  "nextConversation": "다음에는 제주도 여행 날짜를 다시 정하기로 했다.",
+  "imageUrl": "https://cdn.example.com/sessions/1.jpg"
 }
 ```
 
@@ -55,8 +101,9 @@
   "moodTags": ["편한", "시끄러운", "오랜만"],
   "memo": "작년에 했던 여행 이야기를 또 꺼냈다.",
   "nextConversation": "다음에는 제주도 여행 날짜를 다시 정하기로 했다.",
-  "createdAt": "2026-05-26T22:10:00+09:00",
-  "updatedAt": "2026-05-26T22:10:00+09:00"
+  "imageUrls": ["https://cdn.example.com/sessions/1.jpg"],
+  "createdAt": "2026-05-26T13:10:00Z",
+  "updatedAt": "2026-05-26T13:10:00Z"
 }
 ```
 
@@ -87,5 +134,9 @@
 - `title`: 최대 60자
 - `purpose`: 최대 120자
 - `sessionDate`: 미래 날짜 허용 여부는 기획 확정 후 결정
-- `friendIds`: 최소 1명 권장, MVP에서는 0명도 임시 저장 허용 가능
+- `friendIds`: 1~20명
+- `hashtags`: 최대 10개
+- `moodTags`: 최대 10개
 - `memo`: 최대 2000자
+- `nextConversation`: 최대 2000자
+- `imageUrl`: 최대 500자

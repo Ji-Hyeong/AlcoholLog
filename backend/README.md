@@ -32,6 +32,12 @@ docker compose up -d
 ./gradlew bootRun
 ```
 
+PostgreSQL 없이 프론트엔드 화면만 빠르게 확인할 때는 메모리 DB 기반 `dev` 프로필을 사용합니다.
+
+```bash
+SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
+```
+
 기본 DB 접속 정보는 환경 변수로 바꿀 수 있습니다.
 
 ```text

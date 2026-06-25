@@ -9,6 +9,7 @@
 - 2026-05-26: `backend`에 Kotlin Spring Boot 프로젝트를 생성하고, JPA 엔티티, Flyway 초기 스키마, Swagger UI 설정, ERD 문서를 추가했다.
 - 2026-05-26: GitHub `Ji-Hyeong/AlcoholLog` 업로드를 위해 모노레포 디렉토리를 PO, 디자이너, 백엔드, 프론트엔드 역할 기준으로 정리했다.
 - 2026-06-24: 로컬 PostgreSQL Compose 구성과 사용자, 친구, 술자리 기록 핵심 API를 추가하고 Swagger 및 HTTP 통합 테스트로 검증했다.
+- 2026-06-24: Expo SDK 55 프론트엔드를 생성하고 홈, 친구, 기록 생성, 인라인 친구 추가, 기록 상세, 개발 연결 설정 화면을 백엔드 API와 연결했다.
 
 ## 환경 메모
 
